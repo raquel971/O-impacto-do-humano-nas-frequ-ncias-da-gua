@@ -1,6 +1,6 @@
 # O impacto do humano nas frequências da água
 
-> [Uma frase que descreve o objeto: «Um objeto que ___ quando ___, para ___.»]
+> [Um objeto que transforma as alterações provocadas na água em sons]
 
 ![Fotografia principal do protótipo](media/foto-principal.jpg)
 
