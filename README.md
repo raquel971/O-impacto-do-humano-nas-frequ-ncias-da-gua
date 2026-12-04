@@ -4,7 +4,7 @@
 
 ![Fotografia principal do protótipo](media/foto-principal.jpg)
 
-**Tripla:** [Raquel Fonseca] · [Beatriz Cordeiro] [Maria da Assunção Gonçalves] \
+**Tripla:** Raquel Fonseca · Beatriz Cordeiro · Maria da Assunção Gonçalves \
 **Turma:** [TM]\
 **Design de Inovação · Exercício Final de Computação Física · ESELx 2026/27**
 
@@ -43,7 +43,7 @@ The Art of Listening: Under Water é uma obra de som espacial e uma faixa do ál
 | Sentido | O que circula pela porta série | Exemplo |
 |---------|--------------------------------|---------|
 | Computador → Speaker (output) | envia os dados do código no sketch p5.js para o speaker | o speaker transmite o som descrito no código|
-| Water sensor → Computador (input) | o water sensor envia dados para o computador |
+| Water sensor → Computador (input) | o water sensor envia dados para o computador | - |
 
 
 ## Esquema do circuito
