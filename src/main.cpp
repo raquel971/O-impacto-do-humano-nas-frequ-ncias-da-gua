@@ -13,6 +13,8 @@ const float sampleRate = 15625.0;
 
 uint8_t tabelaSeno[256];
 
+const int ganho = 3;
+
 volatile uint32_t faseSom = 0;
 volatile uint32_t faseTremolo = 0;
 
@@ -42,15 +44,18 @@ ISR(TIMER1_COMPA_vect) {
   faseSom += passoSom;
   faseTremolo += passoTremolo;
 
-  // Onda sinusoidal
+  // Onda sonora amplificada
   int16_t onda =
     (int16_t)tabelaSeno[faseSom >> 24] - 128;
 
-  // Tremolo suave
+  // Aumentar intensidade sonora
+  onda = constrain(onda * ganho, -127, 127);
+
+  // Tremolo muito suave
   uint8_t lfo =
     tabelaSeno[faseTremolo >> 24];
 
-  uint8_t envelope = 45 + (lfo >> 1);
+  uint8_t envelope = 240 + (lfo >> 4);
 
   // Controlar amplitude
   uint8_t amplitude =
@@ -158,8 +163,7 @@ void loop() {
   agora = contador;
   interrupts();
 
-  // Ler sensor aproximadamente
-  // a cada 40 milissegundos
+  // Ler sensor a cada 40 milissegundos
   if (agora - ultimaLeitura >= 625) {
 
     ultimaLeitura = agora;
@@ -186,7 +190,7 @@ void loop() {
 
     // Agua controla ativacao do som
     float volumeAlvo =
-      diferenca > 6 ? 210 : 0;
+      diferenca > 6 ? 255 : 0;
 
     // Fade suave
     volumeSuave +=

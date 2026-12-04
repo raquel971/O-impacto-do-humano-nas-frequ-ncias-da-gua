@@ -48,23 +48,27 @@ The Art of Listening: Under Water é uma obra de som espacial e uma faixa do ál
 
 ## Esquema do circuito
 
-meter fotografia da montagem
+![Esquema do circuito](media/esquema.png)
+
 
 ## d) MCU + Algoritmo
 
 ### Como funciona
 
-A cada volta do Loop(), o Arduino verifica os valores recebidos pelo water sensor. Se o sensor estiver mais submerso na água, então o som torna-se mais agudo. Se, pelo contrário, o sensor estiver menos submerso, então o som torna-se mais grave. Se forem introduzidos objetos na água, então os valores captados podem alterar-se, provocando mudanças nas frequências sonoras. Senão, o sistema mantém o som correspondente à leitura atual do sensor.
+A cada volta do Loop(), o Arduino verifica os valores recebidos pelo water sensor. Se o sensor estiver mais submerso na água, então o som torna-se mais grave. Se, pelo contrário, o sensor estiver menos submerso, então o som torna-se mais agudo. Se forem introduzidos objetos na água, então os valores captados podem alterar-se, provocando mudanças nas frequências sonoras. Senão, o sistema mantém o som correspondente à leitura atual do sensor.
 
 ### Calibração
 
 Calibração
 [Valores lidos no Serial Monitor e limiares escolhidos.]
 
-Situação	Valor lido
-[ex.: luz ambiente]	[ ]
-[ex.: sensor tapado]	[ ]
-Limiar escolhido	[ ]
+| Situação | Valor lido |
+|----------|-----------:|
+| [sensor seco (fora da água)] | [0] |
+| [sensor parcialmente submerso] | [48] |
+| [sensor submerso na água] | [320] |
+| **Limiar escolhido** | **[6]** |
+
 
 
 ### Código
@@ -74,11 +78,10 @@ O código está em [`src/main.cpp`](src/main.cpp) (projeto PlatformIO) e está c
 
 ## Registo do protótipo
 
-[Fotografias do protótipo e vídeo de demonstração (máx. 60 s).]
-
 ![Protótipo em uso](media/prototipo-01.jpg)
 
-**Vídeo:** [link para YouTube / Vimeo, ou ficheiro em `media/`]
+**Vídeo:** Video de demonstração está na pasta media/
+
 
 ## Processo
 
