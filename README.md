@@ -45,8 +45,6 @@ The Art of Listening: Under Water é uma obra de som espacial e uma faixa do ál
 | Computador → Speaker (output) | envia os dados do código no sketch p5.js para o speaker | o speaker transmite o som descirto no código
 | Water sensor → Computador (input) | o water sensor envia dados para o computador
 
-- **Sketch p5.js:** [link para o repositório]
-- **GitHub Pages:** [link para a página]
 
 ## Esquema do circuito
 
@@ -60,17 +58,14 @@ A cada volta do Loop(), o Arduino verifica os valores recebidos pelo water senso
 
 ### Calibração
 
-O Water sensor transmite diferentes números para o main.cpp, os números vão dependendo à medida que o water sensor se mexe.
+Calibração
+[Valores lidos no Serial Monitor e limiares escolhidos.]
 
-Sensor fora da água [A preencher]
+Situação	Valor lido
+[ex.: luz ambiente]	[ ]
+[ex.: sensor tapado]	[ ]
+Limiar escolhido	[ ]
 
-Sensor parcialmente submerso [A preencher]
-
-Sensor totalmente submerso [A preencher]
-
-Introdução de objetos na água [A preencher]
-
-Limiar escolhido
 
 ### Código
 
