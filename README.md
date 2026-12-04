@@ -1,27 +1,27 @@
-# [Nome do projeto]
+# O impacto do humano nas frequências da água
 
 > [Uma frase que descreve o objeto: «Um objeto que ___ quando ___, para ___.»]
 
 ![Fotografia principal do protótipo](media/foto-principal.jpg)
 
-**Dupla:** [Nome 1] · [Nome 2]\
-**Turma:** [TJ / TL / TM]\
+**Tripla:** [Raquel Fonseca] · [Beatriz Cordeiro] [Maria da Assunção Gonçalves] \
+**Turma:** [TM]\
 **Design de Inovação · Exercício Final de Computação Física · ESELx 2026/27**
 
 ---
 
 ## a) Conceito / Motivação
 
-[Porquê este objeto? Para quem? O que deve provocar em quem o usa? Descrever a intenção — um propósito (resolver, ajudar, informar) ou uma intenção artística/expressiva. 1 a 2 parágrafos.]
+Um objeto que transforma as alterações provocadas na água em sons, quando o utilizador mergulha o sensor ou introduz objetos no recipiente, para o consciencializar do impacto da presença humana no ambiente aquático e fazê-lo sentir como as suas ações podem alterar o ecossistema.
 
-## b) Referências
 
-[Referências conceptuais, artísticas e de design que sustentam o conceito. Para cada uma: link ou imagem + uma frase sobre o que se retira dela.]
+## b) Referências Visuais e Técnicas
 
-- **[Autor / título da obra](https://link)** — [o que se retira desta referência]
-- **[Autor / título da obra](https://link)** — [o que se retira desta referência]
+Francisca Rocha Gonçalves — Interferências no Tejo — Esta instalação explora os sons subaquáticos do rio Tejo e alerta para o impacto da atividade humana nos ecossistemas aquáticos. Retirámos desta obra a relação entre o som, a água e a poluição sonora.  [link](https://gulbenkian.pt/cam/agenda/francisca-rocha-goncalves-interferencias-no-tejo/)
 
-![Referência visual](media/referencia-01.jpg)
+Rafael Lozano-Hemmer — Pulse Tank — Uma instalação interativa que transforma os batimentos cardíacos dos participantes em ondas na água. Retirámos a ideia de transformar uma ação ou característica do utilizador numa manifestação física e sensorial na água. [link](https://www.lozano-hemmer.com/pulse_tank.php)
+
+The Art of Listening: Under Water é uma obra de som espacial e uma faixa do álbum The Blue Beyond (lançado a 4 de agosto de 2023) da artista sonora e ecologista norueguesa Jana Winderen. Desta referência retiramos a ideia de utilizar sensores para ouvir as frequências do som na água.   [link](https://www.youtube.com/watch?v=QzLFmKw7e1E)
 
 ## c) Inputs / Outputs
 
@@ -29,67 +29,53 @@
 
 | Componente | Quantidade | Função no projeto | Input / Output |
 |------------|-----------:|-------------------|----------------|
-| Arduino UNO | 1 | Microcontrolador (MCU) | — |
-| [ex.: LDR + resistência 10 kΩ] | [1] | [o que sente] | Input |
-| [ex.: LED + resistência 220 Ω] | [1] | [o que faz] | Output |
-| [ex.: breadboard, fios, cabo USB] | [—] | [ligações e alimentação] | — |
+| Arduino UNO    | 1 |     Recebe os valores do sensor e envia-os para o computador |Input/Output|
+| Water Sensor   | 1 |     Deteta alterações relacionadas com a presença e o nível da água |Input|
+| Speaker        | 3 |     Reproduz os sons gerados pelo computador | Output |
+| Recipiente com água  | 1| Espaço onde decorre a experiência e são introduzidos os objetos | - |
+| Objetos variados |vários| Provocam alterações na água durante a interação | - |
+| Computador     | 1 |     Recebe os dados, interpreta-os e transforma-os em som. |Input/Output|
+| Espetador      |vários|  Coloca os objetos dentro do recipiente e vê o resultado | - |
+
 
 ### Ligação ao computador (se existir)
 
-[Apagar esta secção se o projeto não usar o computador.]
-
 | Sentido | O que circula pela porta série | Exemplo |
 |---------|--------------------------------|---------|
-| Computador → Arduino (input) | [ex.: tecla premida, volume do microfone, dados da webcam] | [o que provoca no objeto] |
-| Arduino → Computador (output) | [ex.: valor do sensor enviado com `Serial.println()`] | [o que aparece no ecrã / projetor / som] |
+| Computador → Speaker (output) | envia os dados do código no sketch p5.js para o speaker | o speaker transmite o som descirto no código
+| Water sensor → Computador (input) | o water sensor envia dados para o computador
 
 - **Sketch p5.js:** [link para o repositório]
 - **GitHub Pages:** [link para a página]
 
 ## Esquema do circuito
 
-[Esquema desenhado (Tinkercad, Fritzing ou à mão) e/ou fotografia legível da montagem. Indicar os pinos usados.]
-
-![Esquema do circuito](media/esquema.png)
-
-| Pino do Arduino | Ligado a |
-|-----------------|----------|
-| [A0] | [sinal do LDR] |
-| [13] | [LED] |
-| 5V / GND | [alimentação] |
+meter fotografia da montagem
 
 ## d) MCU + Algoritmo
 
 ### Como funciona
 
-[Explicar a lógica: o que acontece no `setup()` (uma vez) e a cada volta do `loop()`. Pode ser texto, fluxograma ou pseudocódigo.]
-
-```text
-SE [condição, ex.: valor do sensor < limiar]
-ENTÃO [ação, ex.: liga o LED]
-SENÃO [ação, ex.: desliga o LED]
-```
+A cada volta do Loop(), o Arduino verifica os valores recebidos pelo water sensor. Se o sensor estiver mais submerso na água, então o som torna-se mais agudo. Se, pelo contrário, o sensor estiver menos submerso, então o som torna-se mais grave. Se forem introduzidos objetos na água, então os valores captados podem alterar-se, provocando mudanças nas frequências sonoras. Senão, o sistema mantém o som correspondente à leitura atual do sensor.
 
 ### Calibração
 
-[Valores lidos no Serial Monitor e limiares escolhidos.]
+O Water sensor transmite diferentes números para o main.cpp, os números vão dependendo à medida que o water sensor se mexe.
 
-| Situação | Valor lido |
-|----------|-----------:|
-| [ex.: luz ambiente] | [ ] |
-| [ex.: sensor tapado] | [ ] |
-| **Limiar escolhido** | **[ ]** |
+Sensor fora da água [A preencher]
+
+Sensor parcialmente submerso [A preencher]
+
+Sensor totalmente submerso [A preencher]
+
+Introdução de objetos na água [A preencher]
+
+Limiar escolhido
 
 ### Código
 
 O código está em [`src/main.cpp`](src/main.cpp) (projeto PlatformIO) e está comentado.
 
-## e) Referências técnicas
-
-[Outros projetos e soluções semelhantes, tutoriais e documentação usados. Para cada um: link + o que foi aproveitado.]
-
-- **[Título do tutorial / projeto](https://link)** — [o que foi aproveitado: circuito, parte do código, biblioteca…]
-- **[Título do tutorial / projeto](https://link)** — [o que foi aproveitado]
 
 ## Registo do protótipo
 
@@ -101,22 +87,10 @@ O código está em [`src/main.cpp`](src/main.cpp) (projeto PlatformIO) e está c
 
 ## Processo
 
-[Dificuldades, iterações e decisões: o que não funcionou à primeira, o que mudou e porquê. Possível articulação com o projeto (com)FORMA.]
-
-- **Iteração 1:** [ ]
-- **Iteração 2:** [ ]
+No início do projeto, tivemos algumas dificuldades em compreender o funcionamento dos sensores e perceber como os poderíamos aplicar na prática. Apesar de termos o conceito bem estruturado, a sua concretização revelou-se mais desafiante do que esperávamos, uma vez que nem tudo funcionava como tínhamos idealizado. Ao longo do processo, fomos experimentando e ultrapassando essas dificuldades até conseguirmos concluir o projeto. Ficámos satisfeitas com o resultado final, embora tenhamos consciência de que poderia ter sido mais desenvolvido e explorado se tivéssemos dedicado mais tempo e foco ao seu desenvolvimento.
 
 ## Uso de IA
 
-[Que ferramentas de IA foram usadas (ChatGPT, Claude, Copilot…) e para quê. Indicar que partes do código ou do texto foram geradas ou assistidas. Se não foi usada, escrever «Não foi usada IA».]
+Para o desenvolvimento do projeto, utilizamos o ChatGPT como ferramenta para resolver os problemas que fomos encontrando ao longo do processo de trabalho. O conceito e direção artística do projeto foi sempre realizado por nós.
 
 ---
-
-## Como reproduzir este projeto
-
-1. Clonar o repositório e abri-lo no VSCode com a extensão **PlatformIO** (**PIO Home → Projects → Add Existing**).
-2. Montar o circuito segundo o [esquema](#esquema-do-circuito).
-3. Ligar o Arduino por USB e fazer **Upload**.
-4. Abrir o **Serial Monitor** (9600 baud) para ver os valores lidos.
-
-Guia completo: [Computação Física com Arduino](https://hacktoimprove.com/classes/Recursos/ComputacaoFisicaArduino/)
